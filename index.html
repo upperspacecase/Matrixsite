@@ -7,76 +7,68 @@
   <title>The Choice</title>
   <link rel="stylesheet" href="/src/styles/global.css" />
   <link rel="stylesheet" href="/src/styles/scene1.css" />
-  <link rel="stylesheet" href="/src/styles/scene2.css" />
-  <link rel="stylesheet" href="/src/styles/scene3.css" />
 </head>
 <body>
   <div id="app">
 
-    <!-- SCENE 1: The Choice -->
+    <!-- SCENE 1: Intro + Home -->
     <section id="scene1" class="scene scene--active">
       <div class="scene1__vignette"></div>
 
-      <img
-        class="scene1__hero-img"
-        src="/images/hero.jpg"
-        alt="A woman in black extends both hands — red pill left, blue pill right"
-        draggable="false"
-      />
-
-      <!-- Invisible hit areas positioned over the hands in the photo -->
-      <button class="scene1__hotspot scene1__hotspot--red" aria-label="Take the red pill">
-        <span class="scene1__hotspot-ring"></span>
-      </button>
-      <button class="scene1__hotspot scene1__hotspot--blue" aria-label="Take the blue pill">
-        <span class="scene1__hotspot-ring"></span>
-      </button>
-
-      <!-- Labels under each pill -->
-      <div class="scene1__label scene1__label--red">Embrace the truth</div>
-      <div class="scene1__label scene1__label--blue">Stay in the dream</div>
-
-      <div class="scene1__ambient-text">Make your choice</div>
-    </section>
-
-    <!-- SCENE 2: Blue Pill Transition -->
-    <section id="scene2" class="scene">
-      <canvas id="matrix-rain"></canvas>
-      <div class="scene2__pill-zoom">
-        <div class="scene2__pill-surface"></div>
+      <div class="scene1__hero-media" aria-hidden="true">
+        <video
+          class="scene1__hero-video"
+          src="/0207.mp4"
+          poster="/images/hero.jpg"
+          autoplay
+          muted
+          playsinline
+          preload="auto"
+          disablepictureinpicture
+          disableremoteplayback
+        ></video>
+        <img
+          class="scene1__hero-img"
+          src="/images/hero.jpg"
+          alt="A woman in black extends both hands — red pill left, blue pill right"
+          draggable="false"
+        />
       </div>
-      <div class="scene2__flash"></div>
-      <div class="scene2__silhouettes">
-        <div class="silhouette silhouette--building"></div>
-        <div class="silhouette silhouette--clock"></div>
-        <div class="silhouette silhouette--train"></div>
+
+      <div class="scene1__choice-zones" aria-label="Choose a path">
+        <button class="scene1__choice-zone scene1__choice-zone--left" aria-label="Open red path"></button>
+        <button class="scene1__choice-zone scene1__choice-zone--right" aria-label="Open blue path"></button>
+      </div>
+
+      <div class="scene1__tap-hint">
+        <span>Tap left for red path</span>
+        <span>Tap right for blue path</span>
       </div>
     </section>
 
-    <!-- SCENE 3: Blue Pill World -->
-    <section id="scene3" class="scene">
-      <div class="scene3__header">
-        <h1 class="scene3__title">Conventional Paths</h1>
-        <p class="scene3__subtitle">Comfort is real. Stability is chosen.</p>
-      </div>
-
-      <div class="scene3__grid">
-        <!-- Tiles injected by JS -->
-      </div>
-
-      <div class="scene3__footer">
-        <button class="scene3__share-btn">Share Your Path</button>
+    <!-- Red Coming Soon -->
+    <section id="scene-coming-red" class="scene coming">
+      <div class="coming__card coming__card--red">
+        <p class="coming__eyebrow">Red Path</p>
+        <h2 class="coming__title">Coming Soon</h2>
+        <p class="coming__copy">
+          This experience is in progress and will be available soon.
+        </p>
+        <button class="coming__back-btn" aria-label="Back to home">Back</button>
       </div>
     </section>
 
-    <!-- SCENE (Red pill placeholder) -->
-    <section id="scene-red" class="scene">
-      <div class="scene-red__text">
-        <p>How deep does the rabbit hole go?</p>
-        <p class="scene-red__subtext">Coming soon...</p>
+    <!-- Blue Coming Soon -->
+    <section id="scene-coming-blue" class="scene coming">
+      <div class="coming__card coming__card--blue">
+        <p class="coming__eyebrow">Blue Path</p>
+        <h2 class="coming__title">Coming Soon</h2>
+        <p class="coming__copy">
+          This experience is in progress and will be available soon.
+        </p>
+        <button class="coming__back-btn" aria-label="Back to home">Back</button>
       </div>
     </section>
-
   </div>
 
   <script type="module" src="/src/main.js"></script>

@@ -54,21 +54,3 @@ html, body {
     transition-duration: 0.01ms !important;
   }
 }
-
-/* ── Red pill placeholder ──────────────────────── */
-#scene-red {
-  background: #000;
-}
-
-.scene-red__text {
-  text-align: center;
-  font-size: 1.5rem;
-  color: #ff1744;
-  opacity: 0.9;
-}
-
-.scene-red__subtext {
-  margin-top: 1rem;
-  font-size: 0.9rem;
-  color: #ff174480;
-}
