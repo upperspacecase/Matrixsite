@@ -1,0 +1,337 @@
+/* ── Scene 1: The Choice ───────────────────────── */
+#scene1 {
+  background: #0a0a0a;
+  overflow: hidden;
+}
+
+/* ── Vignette overlay ──────────────────────────── */
+.scene1__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 60% at 50% 40%,
+    transparent 0%,
+    rgba(0, 0, 0, 0.6) 60%,
+    rgba(0, 0, 0, 0.95) 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ── Background glow ──────────────────────────── */
+.scene1__glow {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(
+    circle,
+    rgba(180, 140, 100, 0.15) 0%,
+    rgba(180, 140, 100, 0.05) 40%,
+    transparent 70%
+  );
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.6; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+}
+
+/* ── Figure (hooded woman) ─────────────────────── */
+.scene1__figure {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+  margin-top: -5vh;
+}
+
+/* ── Hood ───────────────────────────────────────── */
+.scene1__hood {
+  width: 120px;
+  height: 90px;
+  background: radial-gradient(
+    ellipse at 50% 80%,
+    #1a1a1a 0%,
+    #0d0d0d 50%,
+    #050505 100%
+  );
+  border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%;
+  position: relative;
+  z-index: 2;
+  box-shadow:
+    0 -10px 30px rgba(0, 0, 0, 0.8),
+    inset 0 -15px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* ── Face (shadowed) ───────────────────────────── */
+.scene1__face {
+  width: 70px;
+  height: 50px;
+  margin-top: -25px;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.scene1__eye {
+  width: 6px;
+  height: 3px;
+  background: rgba(180, 160, 140, 0.3);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(180, 160, 140, 0.2);
+  animation: eyeGlow 5s ease-in-out infinite;
+}
+
+.scene1__eye--right {
+  animation-delay: 0.5s;
+}
+
+@keyframes eyeGlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+
+/* ── Cloak body ────────────────────────────────── */
+.scene1__cloak {
+  width: 180px;
+  height: 160px;
+  margin-top: -10px;
+  background: linear-gradient(
+    180deg,
+    #111 0%,
+    #0a0a0a 40%,
+    #050505 100%
+  );
+  clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+}
+
+/* ── Hands ─────────────────────────────────────── */
+.scene1__hands {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  margin-top: -60px;
+  position: relative;
+  z-index: 4;
+}
+
+.scene1__hand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.scene1__palm {
+  width: 50px;
+  height: 24px;
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    #2a2218 0%,
+    #1a1510 100%
+  );
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* ── Pills ─────────────────────────────────────── */
+.scene1__pill {
+  position: relative;
+  width: 56px;
+  height: 28px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  margin-top: -6px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  /* Generous touch target */
+  padding: 0;
+  touch-action: manipulation;
+}
+
+/* Invisible touch-target expansion */
+.scene1__pill::before {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+}
+
+/* ── Red pill ──────────────────────────────────── */
+.scene1__pill--red {
+  background: linear-gradient(
+    135deg,
+    #ff1744 0%,
+    #d50000 40%,
+    #b71c1c 100%
+  );
+  box-shadow:
+    0 0 20px rgba(255, 23, 68, 0.4),
+    0 0 60px rgba(255, 23, 68, 0.15),
+    inset 0 1px 2px rgba(255, 255, 255, 0.2);
+  animation: pillFloatRed 3s ease-in-out infinite;
+}
+
+/* ── Blue pill ─────────────────────────────────── */
+.scene1__pill--blue {
+  background: linear-gradient(
+    135deg,
+    #448aff 0%,
+    #2962ff 40%,
+    #1a237e 100%
+  );
+  box-shadow:
+    0 0 20px rgba(68, 138, 255, 0.4),
+    0 0 60px rgba(68, 138, 255, 0.15),
+    inset 0 1px 2px rgba(255, 255, 255, 0.2);
+  animation: pillFloatBlue 3s ease-in-out infinite;
+}
+
+@keyframes pillFloatRed {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes pillFloatBlue {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.scene1__pill--blue { animation-delay: 0.5s; }
+
+/* ── Pill shine ────────────────────────────────── */
+.pill__shine {
+  position: absolute;
+  top: 3px;
+  left: 10px;
+  width: 20px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ── Pill glow (hover/active) ──────────────────── */
+.pill__glow {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.scene1__pill--red .pill__glow {
+  background: radial-gradient(circle, rgba(255, 23, 68, 0.35) 0%, transparent 70%);
+}
+
+.scene1__pill--blue .pill__glow {
+  background: radial-gradient(circle, rgba(68, 138, 255, 0.35) 0%, transparent 70%);
+}
+
+.scene1__pill:hover .pill__glow,
+.scene1__pill:focus-visible .pill__glow {
+  opacity: 1;
+}
+
+.scene1__pill:active {
+  transform: scale(0.95);
+}
+
+/* ── Ambient text ──────────────────────────────── */
+.scene1__ambient-text {
+  position: absolute;
+  bottom: 12vh;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.15);
+  z-index: 5;
+  animation: textFade 4s ease-in-out infinite;
+}
+
+@keyframes textFade {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.35; }
+}
+
+/* ── Chair hint (red velvet seat below cloak) ──── */
+.scene1__cloak::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 40px;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    #4a1515 0%,
+    #2a0a0a 50%,
+    transparent 100%
+  );
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+/* ── Mobile adjustments ────────────────────────── */
+@media (max-width: 480px) {
+  .scene1__hands {
+    gap: 40px;
+  }
+
+  .scene1__hood {
+    width: 100px;
+    height: 75px;
+  }
+
+  .scene1__cloak {
+    width: 150px;
+    height: 130px;
+  }
+
+  .scene1__pill {
+    width: 50px;
+    height: 25px;
+    border-radius: 12px;
+  }
+}
+
+@media (min-width: 768px) {
+  .scene1__hood {
+    width: 150px;
+    height: 110px;
+  }
+
+  .scene1__cloak {
+    width: 220px;
+    height: 200px;
+  }
+
+  .scene1__hands {
+    gap: 80px;
+    margin-top: -80px;
+  }
+
+  .scene1__pill {
+    width: 64px;
+    height: 32px;
+    border-radius: 16px;
+  }
+}

@@ -1,0 +1,221 @@
+/* ── Scene 3: Blue Pill World ──────────────────── */
+#scene3 {
+  background: linear-gradient(180deg, #0a1628 0%, #0f1f3d 50%, #0a1628 100%);
+  overflow-y: auto;
+  overflow-x: hidden;
+  justify-content: flex-start;
+  padding: 0 0 100px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Header ────────────────────────────────────── */
+.scene3__header {
+  text-align: center;
+  padding: 40px 20px 20px;
+  opacity: 0;
+  width: 100%;
+}
+
+.scene3__title {
+  font-size: 1.5rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: rgba(200, 210, 230, 0.9);
+  text-transform: uppercase;
+}
+
+.scene3__subtitle {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: rgba(150, 170, 200, 0.5);
+}
+
+/* ── Grid ──────────────────────────────────────── */
+.scene3__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 20px 16px;
+  width: 100%;
+  max-width: 800px;
+}
+
+/* ── Tile ──────────────────────────────────────── */
+.scene3__tile {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(20, 35, 65, 0.8) 0%,
+    rgba(15, 25, 50, 0.9) 100%
+  );
+  border: 1px solid rgba(68, 138, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.scene3__tile:hover,
+.scene3__tile:focus-visible {
+  border-color: rgba(68, 138, 255, 0.3);
+  box-shadow: 0 4px 20px rgba(68, 138, 255, 0.1);
+}
+
+/* ── Tile avatar ───────────────────────────────── */
+.scene3__tile-avatar {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.scene3__tile-avatar-img {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  background: linear-gradient(
+    135deg,
+    rgba(30, 50, 80, 0.6) 0%,
+    rgba(20, 35, 60, 0.8) 100%
+  );
+  color: rgba(150, 180, 220, 0.5);
+}
+
+/* ── Tile text ─────────────────────────────────── */
+.scene3__tile-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(200, 215, 240, 0.9);
+  margin-bottom: 4px;
+}
+
+.scene3__tile-title {
+  font-size: 0.65rem;
+  color: rgba(130, 160, 200, 0.6);
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+}
+
+/* ── Expanded tile ─────────────────────────────── */
+.scene3__tile--expanded {
+  grid-column: 1 / -1;
+  border-color: rgba(68, 138, 255, 0.3);
+  box-shadow: 0 8px 40px rgba(68, 138, 255, 0.15);
+}
+
+.scene3__tile-expanded-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, opacity 0.3s ease;
+  opacity: 0;
+}
+
+.scene3__tile--expanded .scene3__tile-expanded-content {
+  max-height: 300px;
+  opacity: 1;
+}
+
+/* ── Bio text ──────────────────────────────────── */
+.scene3__tile-bio {
+  font-size: 0.7rem;
+  color: rgba(170, 190, 220, 0.7);
+  line-height: 1.5;
+  padding: 10px 0;
+  border-top: 1px solid rgba(68, 138, 255, 0.1);
+  margin-top: 10px;
+}
+
+/* ── Photo carousel ────────────────────────────── */
+.scene3__tile-carousel {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 8px 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.scene3__tile-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.scene3__tile-carousel-item {
+  flex: 0 0 120px;
+  height: 80px;
+  border-radius: 4px;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: rgba(130, 160, 200, 0.4);
+  background: linear-gradient(
+    135deg,
+    rgba(25, 45, 75, 0.5) 0%,
+    rgba(15, 30, 55, 0.7) 100%
+  );
+  border: 1px solid rgba(68, 138, 255, 0.08);
+}
+
+/* ── Footer / Share button ─────────────────────── */
+.scene3__footer {
+  padding: 30px 20px;
+  text-align: center;
+  width: 100%;
+  opacity: 0;
+}
+
+.scene3__share-btn {
+  display: inline-block;
+  padding: 14px 40px;
+  background: transparent;
+  border: 1px solid rgba(68, 138, 255, 0.3);
+  border-radius: 30px;
+  color: rgba(180, 200, 230, 0.8);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.scene3__share-btn:hover,
+.scene3__share-btn:focus-visible {
+  background: rgba(68, 138, 255, 0.1);
+  border-color: rgba(68, 138, 255, 0.5);
+  color: rgba(200, 220, 245, 0.95);
+  box-shadow: 0 0 30px rgba(68, 138, 255, 0.15);
+}
+
+/* ── Responsive ────────────────────────────────── */
+@media (min-width: 600px) {
+  .scene3__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 20px 24px;
+  }
+
+  .scene3__title {
+    font-size: 2rem;
+  }
+
+  .scene3__tile-name {
+    font-size: 0.85rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .scene3__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
