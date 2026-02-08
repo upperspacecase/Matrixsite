@@ -16,32 +16,25 @@
     <!-- SCENE 1: The Choice -->
     <section id="scene1" class="scene scene--active">
       <div class="scene1__vignette"></div>
-      <div class="scene1__glow"></div>
 
-      <div class="scene1__figure">
-        <div class="scene1__hood"></div>
-        <div class="scene1__face">
-          <div class="scene1__eye scene1__eye--left"></div>
-          <div class="scene1__eye scene1__eye--right"></div>
-        </div>
-        <div class="scene1__cloak"></div>
-        <div class="scene1__hands">
-          <div class="scene1__hand scene1__hand--left">
-            <div class="scene1__palm"></div>
-            <button class="scene1__pill scene1__pill--red" aria-label="Take the red pill">
-              <span class="pill__shine"></span>
-              <span class="pill__glow"></span>
-            </button>
-          </div>
-          <div class="scene1__hand scene1__hand--right">
-            <div class="scene1__palm"></div>
-            <button class="scene1__pill scene1__pill--blue" aria-label="Take the blue pill">
-              <span class="pill__shine"></span>
-              <span class="pill__glow"></span>
-            </button>
-          </div>
-        </div>
-      </div>
+      <img
+        class="scene1__hero-img"
+        src="/images/hero.jpg"
+        alt="A woman in black extends both hands — red pill left, blue pill right"
+        draggable="false"
+      />
+
+      <!-- Invisible hit areas positioned over the hands in the photo -->
+      <button class="scene1__hotspot scene1__hotspot--red" aria-label="Take the red pill">
+        <span class="scene1__hotspot-ring"></span>
+      </button>
+      <button class="scene1__hotspot scene1__hotspot--blue" aria-label="Take the blue pill">
+        <span class="scene1__hotspot-ring"></span>
+      </button>
+
+      <!-- Labels under each pill -->
+      <div class="scene1__label scene1__label--red">Embrace the truth</div>
+      <div class="scene1__label scene1__label--blue">Stay in the dream</div>
 
       <div class="scene1__ambient-text">Make your choice</div>
     </section>
